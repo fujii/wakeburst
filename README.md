@@ -127,6 +127,24 @@ Things that did **not** help on CPU 7:
   failed after 94 s.
 - Capping the clock at 3.6 GHz (no boost): fatal MCE after 270 s.
 
+Shortly before the replacement, 6 and 7 together still failed (on CPU 6)
+after about 340 s.
+
+The vendor then replaced the CPU under warranty. On the new CPU (same
+model, same BIOS and microcode):
+
+| CPUs | Result |
+|---|---|
+| 6 and 7 together | 20 minutes, no errors |
+| all 32 physical cores at once | 20 minutes, no errors |
+
+There have been no machine checks, SIGBUS crashes or panics in normal
+use in the days since.
+
+When several threads hit the same bad code page, the SIGBUS message may
+name a different CPU than the one that raised the machine check. Trust
+the `CPU:` field in the kernel's machine check log.
+
 ## Workaround
 
 Until the CPU is replaced, take the bad cores and their SMT siblings offline:
